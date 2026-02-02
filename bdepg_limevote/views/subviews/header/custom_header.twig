@@ -1,0 +1,10 @@
+<style>
+    :root {
+        --bs-primary: {{ aSurveyInfo.options.primarycolor|default('#024474') }};
+    }
+    {% if ( aSurveyInfo.options.brandlogo == "on" ) %}
+    body .top-container {
+        margin-top: 70px;
+    }
+    {% endif %}
+</style>

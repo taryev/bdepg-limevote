@@ -1,0 +1,17 @@
+<div id="{{ aSurveyInfo.id.mainrow }}" class="row justify-content-center {{ aSurveyInfo.class.mainrow }}" {{ aSurveyInfo.attr.mainrow }}>
+    
+    <div id="{{ aSurveyInfo.id.maincol }}" class="col-12 col-lg-10 {{ aSurveyInfo.class.maincol }}" {{ aSurveyInfo.attr.maincol }}>
+
+        <div class="messages-container mb-4">
+            {{ include('./subviews/messages/warnings.twig') }}
+            {{ include('./subviews/messages/justsaved.twig') }}
+        </div>
+
+        <div class="survey-content-wrapper">
+            {% if include_content != "./subviews/content/" %}
+                {{ include(include_content) }}
+            {% endif %}
+        </div>
+
+    </div> 
+</div>

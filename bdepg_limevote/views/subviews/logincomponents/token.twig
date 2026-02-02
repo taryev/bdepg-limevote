@@ -1,0 +1,91 @@
+{% extends "./subviews/logincomponents/captcha.twig" %}
+
+    {% block formheading %}
+        Connexion
+    {% endblock %}
+
+    {% block description %}
+        <div class="">
+            <p class='{{ aSurveyInfo.class.maincoldivdivbp }}' {{ aSurveyInfo.attr.maincoldivdivbp }}>
+                {% if aSurveyInfo.aForm.token == null %}
+                {% else %}
+                    Veuillez répondre à la question mathématique pour poursuivre.
+                {% endif %}
+            </p>
+        </div>
+    {% endblock %}
+
+
+    {% block formcontent %}
+        <div class="">
+            {#TOKEN#}
+            <div class='mb-4' {{ aSurveyInfo.attr.maincolform }}>
+                <label
+                    class='control-label col-md-3' {{ aSurveyInfo.attr.maincolformlabel }}>
+                    {{ gT("Access code") }}
+                </label>
+
+                <div class='' {{ aSurveyInfo.attr.maincolformdiva }}>
+                    {% if aSurveyInfo.aForm.token == null %}
+                        <div class='input-group'>
+                            <input
+                                class='{{ aSurveyInfo.class.maincolformdivainput }} form-control' 
+                                {{ aSurveyInfo.attr.maincolformdivainput }}
+                                 >
+                        </div>
+                    {% else %}
+                        {# token is OK, captcha not #}
+                        {% set passwordFieldHtmlOptions = {
+                            'id'       : 'token',
+                            'required' : true,
+                            'readonly' : true,
+                            'class'    : 'form-control'
+                        } %}
+
+                        {{ C.Html.passwordField(
+                            'token',
+                            (( aSurveyInfo.aForm.token )),
+                        (passwordFieldHtmlOptions)
+                        ) }}
+                    {% endif %}
+                </div>
+                <div id="token-help" class="form-text">
+                    Un code d'accès personnel à usage unique vous a été envoyé par courriel. Vérifiez votre dossier de courrier indésirable.
+                </div>
+            </div>
+
+            {# CAPTCHA #}
+            {% if ( aSurveyInfo.aForm.bCaptchaEnabled == true ) %}
+                <div class="mb-4" {{ aSurveyInfo.attr.maincolformdivb }}>
+                    <label class='form-label' {{ aSurveyInfo.attr.maincolformdivblabel }}>Question mathématique</label>
+                    
+                    <div class="input-group">
+                        <span class="input-group-text p-0 overflow-hidden">
+                            {{ renderCaptcha().renderOut() }}
+                        </span>
+                        
+                        <div class="flex-fill" {{ aSurveyInfo.attr.maincolformdivbdiv }} style="display: flex;">
+                            <input type="text" 
+                                   class="form-control" 
+                                   style="border-top-left-radius: 0; border-bottom-left-radius: 0;"
+                                   {{ aSurveyInfo.attr.maincolformdivbdivdivinput }}>
+                        </div>
+                    </div>
+                    
+                    <div class="form-text">Résolvez cette petite équation avant de poursuivre.</div>
+                </div>
+            {% endif %}
+
+            {#SUBMIT#}
+            <div class='mb-4 text-end' {{ aSurveyInfo.attr.maincolformdivc }}>
+                <div
+                    class='' {{ aSurveyInfo.attr.maincolformdivcdiv }}>
+                    <button type="submit"
+                            class='btn btn-primary' {{ aSurveyInfo.attr.maincolformdivcdivbutton }}>
+                        {{ gT("Continue") }}
+                        <i class="fa fa-chevron-right ms-2 small"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    {% endblock %}

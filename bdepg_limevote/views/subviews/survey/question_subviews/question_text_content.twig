@@ -1,0 +1,25 @@
+{# If the question number is to be shown (set in survey settings) #}
+{% if (aShow.question_number) %}
+    <span class='{{ aSurveyInfo.class.questionnumber }}' {{ aSurveyInfo.attr.questionnumber }} >
+        {{ aQuestion.number }}
+    </span>
+{% endif %}
+
+{# If the question code is to be shown (set in survey settings) #}
+{% if (aShow.question_code) %}
+    <span class='{{ aSurveyInfo.class.questioncode }}' {{ aSurveyInfo.attr.questioncode }}>
+        {{ aQuestion.code }}
+    </span>
+{% endif %}
+
+{# The question text as entered by the survey creator in question editing #}
+<div class="{{ aSurveyInfo.class.questiontext }}" {{ aSurveyInfo.attr.questiontext }}>
+    <div id="ls-question-text-{{ aQuestion.SGQ }}" class="{{ aSurveyInfo.class.lsquestiontext }}" {{ aSurveyInfo.attr.lsquestiontext }}>
+        {{ aQuestion.text | raw }}
+    </div>
+</div>
+
+{# Use twig from core, if the question is mandatory,return ./subviews/survey/question_subviews/asterisk.twig #}
+{#{% if (aQuestion.mandatory == 'Y') %}
+    {{ include('./subviews/survey/question_subviews/asterisk.twig') }}
+{% endif %}#}

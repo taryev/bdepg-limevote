@@ -1,0 +1,83 @@
+/* Quick fixes */
+
+body {
+  padding-bottom: 0;
+  padding-top: 60px;
+  flex-direction: column;
+  display: flex;
+  min-height: 100vh;
+}
+
+body>article {
+  flex: 1;
+}
+
+.question-container {
+  border: none;
+  background-color: transparent;
+}
+
+/* Question classement */
+.sortable-rank>.ls-choice.list-group-item.answer-item:first-child::before {
+  content: '🥇' !important;
+}
+.sortable-rank>.ls-choice.list-group-item.answer-item:nth-child(2)::before {
+  content: '🥈' !important;
+}
+.sortable-rank>.ls-choice.list-group-item.answer-item:nth-child(3)::before {
+  content: '🥉' !important;
+}
+
+/* Couleur primaire */
+
+.btn-primary,
+.btn.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn.btn-primary:hover {
+  background-color: color-mix(in srgb, var(--bs-primary) 88%, black);
+  border-color: color-mix(in srgb, var(--bs-primary) 82%, black);
+  color: #fff;
+}
+
+.btn-primary:active,
+.btn.btn-primary:active,
+.btn-primary.active,
+.btn.btn-primary.active {
+  background-color: color-mix(in srgb, var(--bs-primary) 78%, black);
+  border-color: color-mix(in srgb, var(--bs-primary) 72%, black);
+  color: #fff;
+}
+
+.btn-primary:focus-visible,
+.btn.btn-primary:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--bs-primary) 35%, transparent);
+}
+
+a {
+  color: var(--bs-primary);
+  text-decoration-color: var(--bs-primary);
+}
+
+a:hover,
+a:focus {
+  color: color-mix(in srgb, var(--bs-primary) 85%, black);
+  text-decoration-color: color-mix(in srgb, var(--bs-primary) 85%, black);
+}
+
+.text-primary {
+  color: var(--bs-primary) !important;
+}
+
+.bg-primary {
+  background-color: var(--bs-primary) !important;
+}
+
+.border-primary {
+  border-color: var(--bs-primary) !important;
+}

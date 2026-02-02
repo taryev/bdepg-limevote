@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- 
+THEME PAR QUENTIN VEYRAT POUR LE BDE POLYTECH GRENOBLE / LICENCE GPL 2.0 / PLATEFORME PROPULSÉE PAR LIMESURVEY
+--> 
+<html lang="{{ aSurveyInfo.languagecode }}" dir="{{ aSurveyInfo.dir }}" class="{{ aSurveyInfo.class.html }}" {{ aSurveyInfo.attr.html }}>
+
+{{ include('./subviews/header/head.twig') }}
+
+<body class="{{ aSurveyInfo.class.body }} d-flex flex-column min-vh-100">
+
+<div id="beginScripts">
+    <###begin###>
+</div>
+
+<article class="flex-grow-1">
+    <div id="{{ aSurveyInfo.id.dynamicreload }}">
+        {% block body %}
+            {# Navigation Bar #}
+            {% block nav_bar %}
+                {{ include('./subviews/header/nav_bar.twig') }}
+            {% endblock %}
+
+            {# Content: Message de bienvenue #}
+            {% block content %}
+                <main class="container mt-5 pt-5">
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            {{ include('./subviews/messages/no_js_alert.twig') }}
+                            
+                            <h3 class="display-4">
+                                Bienvenue sur la plateforme du {{ aSurveyInfo.sSiteName }}
+                            </h3>
+                        </div>
+                    </div>
+                </main>
+            {% endblock %}
+
+            {{ registerScript("BasicThemeScripts", " if(window.basicThemeScripts === undefined){ window.basicThemeScripts = new ThemeScripts(); } basicThemeScripts.initGlobal(); ", "POS_END") }}
+        {% endblock %}
+    </div>
+</article>
+
+{# Footer #}
+{% block footer %}
+    {{ include('./subviews/footer/footer.twig') }}
+{% endblock %}
+
+<div id="bottomScripts">
+    <###begin###>
+</div>
+
+{% block themescripts %}
+    <script>window.basicThemeScripts.init();</script>
+{% endblock %}
+
+</body>
+</html>

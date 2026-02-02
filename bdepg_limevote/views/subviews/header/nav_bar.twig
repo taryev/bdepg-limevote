@@ -1,0 +1,9 @@
+{% if not aSurveyInfo.popupPreview %}
+<nav id="survey-nav" class="navbar navbar-light bg-light fixed-top border-bottom pt-0 pb-0">
+      <div class="container">
+        <div class="navbar-brand logo-container">
+            {{ image(aSurveyInfo.options.brandlogofile, aSurveyInfo.name, {"class": "logo img-fluid"}) }}
+        </div>
+      </div>
+    </nav>
+{% endif %}

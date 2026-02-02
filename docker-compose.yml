@@ -1,0 +1,53 @@
+# Proposition de fichier docker-compose
+#
+# Les variables d'environnement sont incluses ici mais
+# l'utilisation d'un .env est recommandée.
+# LimeSurvey est exposé sur :8080 par défaut
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: limedb
+    environment:
+      MARIADB_ROOT_PASSWORD: "change-mdb-root-pwd"
+      MARIADB_DATABASE: "limesurvey"
+      MARIADB_USER: "limesurvey"
+      MARIADB_PASSWORD: "change-mdb-user-pwd"
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+
+  limesurvey:
+    image: acspri/limesurvey:latest
+    container_name: limesurvey
+    depends_on:
+      - db
+    ports:
+      - "8080:80" # Expose LimeSurvey sur le port 8080
+    environment:
+      LIMESURVEY_DB_HOST: "db"
+      LIMESURVEY_DB_NAME: "limesurvey"
+      LIMESURVEY_DB_USER: "limesurvey"
+      LIMESURVEY_DB_PASSWORD: "change-mdb-user-pwd"
+      LIMESURVEY_TABLE_PREFIX: "lime_"
+
+      # Premier compte administrateur
+      LIMESURVEY_ADMIN_USER: "admin"
+      LIMESURVEY_ADMIN_PASSWORD: "change-ls-admin-pwd"
+      LIMESURVEY_ADMIN_NAME: "Lime Administrator"
+      LIMESURVEY_ADMIN_EMAIL: "admin@example.com"
+
+      LIMESURVEY_DEBUG: "0"
+      LIMESURVEY_SQL_DEBUG: "0"
+      LIMESURVEY_USE_INNODB: "1"
+    volumes:
+      - ls_plugins:/var/www/html/plugins
+      - ls_upload:/var/www/html/upload
+      - ls_config:/var/www/html/application/config
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  ls_plugins:
+  ls_upload:
+  ls_config:

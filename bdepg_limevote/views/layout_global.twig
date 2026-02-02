@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- 
+THEME PAR QUENTIN VEYRAT POUR LE BDE POLYTECH GRENOBLE / LICENCE GPL 2.0 / PLATEFORME PROPULSÉE PAR LIMESURVEY
+--> 
+<html lang="{{ aSurveyInfo.languagecode }}" dir="{{ aSurveyInfo.dir }}" class="{{ aSurveyInfo.languagecode }} dir-{{ aSurveyInfo.dir }} {{ aSurveyInfo.class.html }}" {{ aSurveyInfo.attr.html }}>
+
+    
+
+    {% block head %}
+
+        {{ include('./subviews/header/head.twig') }}
+
+    {% endblock %} 
+
+<body class="{{ aSurveyInfo.class.body }} d-flex flex-column min-vh-100">
+
+    <article class="flex-grow-1">
+        <div id="{{ aSurveyInfo.id.dynamicreload }}">
+            {% block body %}
+                {{ include('./subviews/header/nav_bar.twig') }}
+                {{ include('./subviews/header/progress_bar.twig') }}
+
+                <main id="main-content" class="container mt-1 mb-1">
+                    {% block content %}
+                        {% set sViewContent = './subviews/content/' ~ aSurveyInfo.include_content ~ '.twig' %}
+                        {% include './subviews/content/outerframe.twig' with {'include_content': sViewContent } %}
+                    {% endblock %}
+                </main>
+            {% endblock %}
+        </div>
+    </article>
+
+    {% block footer %}
+        {{ include('./subviews/footer/footer.twig') }}
+    {% endblock %}
+
+</body>
+</html>
